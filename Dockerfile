@@ -1,5 +1,5 @@
 # renovate: datasource=docker depName=hansohn/terraform
-ARG TERRAFORM_VERSION=1.17.2
+ARG TERRAFORM_VERSION=1.17.3
 
 
 # builder
