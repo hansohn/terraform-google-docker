@@ -1,5 +1,5 @@
-# Created by https://www.toptal.com/developers/gitignore/api/linux,macos,visualstudiocode
-# Edit at https://www.toptal.com/developers/gitignore?templates=linux,macos,visualstudiocode
+# Created by https://www.toptal.com/developers/gitignore/api/macos,linux,vim,visualstudiocode
+# Edit at https://www.toptal.com/developers/gitignore?templates=macos,linux,vim,visualstudiocode
 
 ### Linux ###
 *~
@@ -23,8 +23,7 @@
 .LSOverride
 
 # Icon must end with two \r
-Icon
-
+Icon
 
 # Thumbnails
 ._*
@@ -49,6 +48,26 @@ Temporary Items
 # iCloud generated files
 *.icloud
 
+### Vim ###
+# Swap
+[._]*.s[a-v][a-z]
+!*.svg
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+
+# Session
+Session.vim
+Sessionx.vim
+
+# Temporary
+.netrwhist
+# Auto-generated tag files
+tags
+# Persistent undo
+[._]*.un~
+
 ### VisualStudioCode ###
 .vscode/*
 !.vscode/settings.json
@@ -68,4 +87,4 @@ Temporary Items
 .history
 .ionide
 
-# End of https://www.toptal.com/developers/gitignore/api/linux,macos,visualstudiocode
+# End of https://www.toptal.com/developers/gitignore/api/macos,linux,vim,visualstudiocode
