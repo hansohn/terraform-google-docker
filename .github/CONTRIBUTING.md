@@ -23,7 +23,7 @@ Before you begin contributing, please:
 
 1. Read the [README.md](../README.md) to understand the project
 2. Check existing [issues](https://github.com/hansohn/terraform-google-docker/issues) and [pull requests](https://github.com/hansohn/terraform-google-docker/pulls)
-3. Join discussions in [GitHub Discussions](https://github.com/hansohn/terraform-google-docker/discussions) if you have questions
+3. Ask questions with a [Support Request](https://github.com/hansohn/terraform-google-docker/issues/new?template=support-request.yml)
 
 ## Development Setup
 
@@ -32,7 +32,8 @@ Before you begin contributing, please:
 - [Docker](https://docs.docker.com/get-docker/) installed and running
 - [Make](https://www.gnu.org/software/make/) installed
 - [Git](https://git-scm.com/) for version control
-- `curl` and `jq` (used to resolve the latest tool versions for ad-hoc builds)
+- [yamllint](https://yamllint.readthedocs.io/), [actionlint](https://github.com/rhysd/actionlint)
+  and [zizmor](https://docs.zizmor.sh/) for `make lint`
 
 ### Local Development
 
@@ -42,19 +43,15 @@ Before you begin contributing, please:
    cd terraform-google-docker
    ```
 
-2. **Build the Docker image locally:**
+2. **Lint the repository:**
    ```bash
-   make docker/build
+   make help   # list targets
+   make lint   # yamllint, actionlint and zizmor
    ```
 
-3. **Lint the Dockerfile:**
+3. **Lint, build and run the image:**
    ```bash
-   make docker/lint
-   ```
-
-4. **Run the image locally:**
-   ```bash
-   make docker/run
+   make dev    # docker/lint, docker/build and docker/run
    ```
 
 ## How to Contribute
@@ -73,21 +70,20 @@ We welcome various types of contributions:
 
 1. Create a new branch from `main`:
    ```bash
-   git checkout -b feature/your-feature-name
+   git checkout -b <type>/<short-description>   # e.g. feat/add-checkov
    ```
 
 2. Make your changes following our [coding standards](#coding-standards)
 
 3. Test your changes locally:
    ```bash
-   make docker/lint
-   make docker/build
-   make docker/run
+   make lint
+   make dev
    ```
 
-4. Commit your changes with clear, descriptive messages:
+4. Commit your changes using [Conventional Commits](https://www.conventionalcommits.org/):
    ```bash
-   git commit -m "Add feature: description of changes"
+   git commit -m "feat: add checkov"
    ```
 
 5. Push to your fork and submit a pull request
@@ -111,7 +107,8 @@ We welcome various types of contributions:
 
 ### GitHub Actions Workflows
 
-- Use specific action versions (avoid `@latest` or `@master`)
+- Pin actions by commit SHA, with the version in a comment (Renovate keeps them current)
+- Set `persist-credentials: false` on checkouts and keep permissions minimal
 - Add timeout protection to jobs
 - Include descriptive job and step names
 - Use caching where appropriate
@@ -122,17 +119,22 @@ We welcome various types of contributions:
 
 Before submitting a PR, ensure:
 
-1. **Dockerfile passes linting:**
+1. **YAML and workflows pass linting:**
+   ```bash
+   make lint
+   ```
+
+2. **Dockerfile passes linting:**
    ```bash
    make docker/lint
    ```
 
-2. **Image builds successfully:**
+3. **Image builds successfully:**
    ```bash
    make docker/build
    ```
 
-3. **All utilities are accessible:**
+4. **All utilities are accessible:**
    ```bash
    make docker/run
    # Inside container:
@@ -144,13 +146,16 @@ Before submitting a PR, ensure:
    gcloud --version
    ```
 
-4. **Check for security vulnerabilities** (if possible)
+5. **Check for security vulnerabilities** (if possible)
 
 ### CI/CD Testing
 
-All pull requests automatically run:
-- Dockerfile linting
+Every branch push automatically runs:
+- yamllint, actionlint and zizmor on YAML and workflows
+- Dockerfile linting with hadolint
 - Multi-platform builds (linux/amd64, linux/arm64), with provenance attestations and SBOM generation
+
+Pull requests also get a Conventional Commits check on the PR title.
 
 Published images (on tagged releases and scheduled refreshes) additionally get:
 - A Trivy vulnerability scan of the pushed image
@@ -161,10 +166,9 @@ Published images (on tagged releases and scheduled refreshes) additionally get:
    - Ensure your code follows the coding standards
    - Test your changes locally
    - Update documentation if needed
-   - Add yourself to contributors if this is your first contribution
 
 2. **PR Title and Description:**
-   - Use clear, descriptive titles
+   - Use a [Conventional Commits](https://www.conventionalcommits.org/) title (e.g. `feat: add checkov`). CI checks it.
    - Follow the PR template structure (what, why, references)
    - Link related issues using `closes #123` or `relates to #456`
 
@@ -181,8 +185,8 @@ Published images (on tagged releases and scheduled refreshes) additionally get:
    - Once approved, a maintainer will merge your PR
 
 5. **After Merge:**
-   - Your changes will be included in the next scheduled build
-   - Images are refreshed every Monday at 7am UTC
+   - Your changes ship in the next scheduled build, or sooner if a release tag is pushed
+   - Images are refreshed every Monday at 09:17 UTC
 
 ## Reporting Issues
 
@@ -220,7 +224,7 @@ By contributing to this project, you agree that your contributions will be licen
 
 ## Questions?
 
-- Open a [Discussion](https://github.com/hansohn/terraform-google-docker/discussions)
+- Open a [Support Request](https://github.com/hansohn/terraform-google-docker/issues/new?template=support-request.yml)
 - Check existing [Issues](https://github.com/hansohn/terraform-google-docker/issues)
 - Review the [README](../README.md)
 
